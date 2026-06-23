@@ -1,4 +1,4 @@
-﻿namespace BiogasSystem
+namespace BiogasSystem
 {
     partial class Tanks
     {
@@ -46,6 +46,7 @@
             label1 = new Label();
             label4 = new Label();
             panelSidebar = new Panel();
+            gasprogas = new Button();
             btnMenu = new Button();
             btnUsers = new Button();
             btnTanks = new Button();
@@ -65,13 +66,13 @@
             dgvTanks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTanks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTanks.Columns.AddRange(new DataGridViewColumn[] { tank_id, tank_name, capacity_m3, location });
-            dgvTanks.Location = new Point(294, 84);
+            dgvTanks.Location = new Point(314, 87);
             dgvTanks.Name = "dgvTanks";
             dgvTanks.RowHeadersVisible = false;
+            dgvTanks.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTanks.Size = new Size(776, 640);
             dgvTanks.TabIndex = 0;
-            dgvTanks.CellClick += dgvTanks_CellContentClick;
-            dgvTanks.CellContentClick += dgvTanks_CellContentClick;
+            dgvTanks.CellClick += dgvTanks_CellClick;
             // 
             // tank_id
             // 
@@ -115,7 +116,6 @@
             panelInput.Name = "panelInput";
             panelInput.Size = new Size(316, 640);
             panelInput.TabIndex = 3;
-            panelInput.Paint += panelInput_Paint;
             // 
             // btnUpdate
             // 
@@ -167,7 +167,6 @@
             txtLocation.Name = "txtLocation";
             txtLocation.Size = new Size(243, 34);
             txtLocation.TabIndex = 5;
-            txtLocation.TextChanged += textBox3_TextChanged;
             // 
             // txtCapacity
             // 
@@ -223,6 +222,7 @@
             // panelSidebar
             // 
             panelSidebar.BackColor = Color.SeaGreen;
+            panelSidebar.Controls.Add(gasprogas);
             panelSidebar.Controls.Add(btnMenu);
             panelSidebar.Controls.Add(btnUsers);
             panelSidebar.Controls.Add(btnTanks);
@@ -236,14 +236,30 @@
             panelSidebar.Size = new Size(275, 778);
             panelSidebar.TabIndex = 7;
             // 
+            // gasprogas
+            // 
+            gasprogas.FlatAppearance.BorderSize = 0;
+            gasprogas.FlatStyle = FlatStyle.Flat;
+            gasprogas.Font = new Font("Segoe UI", 14.25F);
+            gasprogas.ForeColor = Color.White;
+            gasprogas.Location = new Point(23, 448);
+            gasprogas.Margin = new Padding(4, 5, 4, 5);
+            gasprogas.Name = "gasprogas";
+            gasprogas.Size = new Size(183, 62);
+            gasprogas.TabIndex = 21;
+            gasprogas.Text = "🔥 Gas production";
+            gasprogas.TextAlign = ContentAlignment.MiddleLeft;
+            gasprogas.UseVisualStyleBackColor = true;
+            gasprogas.Click += gasprogas_Click;
+            // 
             // btnMenu
             // 
             btnMenu.BackColor = Color.SeaGreen;
             btnMenu.FlatAppearance.BorderSize = 0;
             btnMenu.FlatStyle = FlatStyle.Flat;
-            btnMenu.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnMenu.Font = new Font("Segoe UI", 14.25F);
             btnMenu.ForeColor = Color.White;
-            btnMenu.Location = new Point(23, 41);
+            btnMenu.Location = new Point(23, 37);
             btnMenu.Name = "btnMenu";
             btnMenu.Size = new Size(156, 41);
             btnMenu.TabIndex = 11;
@@ -256,24 +272,25 @@
             btnUsers.BackColor = Color.SeaGreen;
             btnUsers.FlatAppearance.BorderSize = 0;
             btnUsers.FlatStyle = FlatStyle.Flat;
-            btnUsers.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnUsers.Font = new Font("Segoe UI", 14.25F);
             btnUsers.ForeColor = Color.White;
-            btnUsers.Location = new Point(14, 189);
+            btnUsers.Location = new Point(14, 149);
             btnUsers.Name = "btnUsers";
             btnUsers.Size = new Size(191, 38);
             btnUsers.TabIndex = 10;
             btnUsers.Text = " 👥 Users";
             btnUsers.TextAlign = ContentAlignment.TopLeft;
             btnUsers.UseVisualStyleBackColor = false;
+            btnUsers.Click += btnUsers_Click;
             // 
             // btnTanks
             // 
             btnTanks.BackColor = Color.SeaGreen;
             btnTanks.FlatAppearance.BorderSize = 0;
             btnTanks.FlatStyle = FlatStyle.Flat;
-            btnTanks.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnTanks.Font = new Font("Segoe UI", 14.25F);
             btnTanks.ForeColor = Color.White;
-            btnTanks.Location = new Point(23, 265);
+            btnTanks.Location = new Point(23, 205);
             btnTanks.Name = "btnTanks";
             btnTanks.Size = new Size(191, 38);
             btnTanks.TabIndex = 9;
@@ -286,23 +303,24 @@
             btnReports.BackColor = Color.SeaGreen;
             btnReports.FlatAppearance.BorderSize = 0;
             btnReports.FlatStyle = FlatStyle.Flat;
-            btnReports.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnReports.Font = new Font("Segoe UI", 14.25F);
             btnReports.ForeColor = Color.White;
-            btnReports.Location = new Point(23, 414);
+            btnReports.Location = new Point(14, 330);
             btnReports.Name = "btnReports";
-            btnReports.Size = new Size(191, 62);
+            btnReports.Size = new Size(191, 51);
             btnReports.TabIndex = 8;
             btnReports.Text = "📄  Reports";
             btnReports.TextAlign = ContentAlignment.TopLeft;
             btnReports.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnReports.UseVisualStyleBackColor = false;
+            btnReports.Click += btnReports_Click;
             // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.SeaGreen;
             btnLogout.FlatAppearance.BorderSize = 0;
             btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnLogout.Font = new Font("Segoe UI", 14.25F);
             btnLogout.ForeColor = Color.White;
             btnLogout.Location = new Point(23, 709);
             btnLogout.Name = "btnLogout";
@@ -311,15 +329,16 @@
             btnLogout.Text = "➜ Logout";
             btnLogout.TextAlign = ContentAlignment.TopLeft;
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // btnHistory
             // 
             btnHistory.BackColor = Color.SeaGreen;
             btnHistory.FlatAppearance.BorderSize = 0;
             btnHistory.FlatStyle = FlatStyle.Flat;
-            btnHistory.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnHistory.Font = new Font("Segoe UI", 14.25F);
             btnHistory.ForeColor = Color.White;
-            btnHistory.Location = new Point(23, 491);
+            btnHistory.Location = new Point(14, 387);
             btnHistory.Name = "btnHistory";
             btnHistory.Size = new Size(191, 53);
             btnHistory.TabIndex = 6;
@@ -334,30 +353,32 @@
             btnInputs.BackColor = Color.SeaGreen;
             btnInputs.FlatAppearance.BorderSize = 0;
             btnInputs.FlatStyle = FlatStyle.Flat;
-            btnInputs.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnInputs.Font = new Font("Segoe UI", 14.25F);
             btnInputs.ForeColor = Color.White;
-            btnInputs.Location = new Point(32, 343);
+            btnInputs.Location = new Point(23, 266);
             btnInputs.Name = "btnInputs";
             btnInputs.Size = new Size(191, 38);
             btnInputs.TabIndex = 5;
             btnInputs.Text = "⬇️ Inputs";
             btnInputs.TextAlign = ContentAlignment.TopLeft;
             btnInputs.UseVisualStyleBackColor = false;
+            btnInputs.Click += btnInputs_Click;
             // 
             // btnDashboard
             // 
             btnDashboard.BackColor = Color.SeaGreen;
             btnDashboard.FlatAppearance.BorderSize = 0;
             btnDashboard.FlatStyle = FlatStyle.Flat;
-            btnDashboard.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold);
+            btnDashboard.Font = new Font("Segoe UI", 14.25F);
             btnDashboard.ForeColor = SystemColors.ButtonFace;
-            btnDashboard.Location = new Point(14, 113);
+            btnDashboard.Location = new Point(14, 94);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Size = new Size(191, 38);
             btnDashboard.TabIndex = 4;
             btnDashboard.Text = " 📊 Dashboard ";
             btnDashboard.TextAlign = ContentAlignment.TopLeft;
             btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // Tanks
             // 
@@ -368,6 +389,8 @@
             Controls.Add(label4);
             Controls.Add(panelInput);
             Controls.Add(dgvTanks);
+            MaximizeBox = false;
+            MdiChildrenMinimizedAnchorBottom = false;
             Name = "Tanks";
             Text = "Tanks";
             Load += Tanks_Load;
@@ -406,5 +429,6 @@
         private Button btnHistory;
         private Button btnInputs;
         private Button btnDashboard;
+        private Button gasprogas;
     }
 }
